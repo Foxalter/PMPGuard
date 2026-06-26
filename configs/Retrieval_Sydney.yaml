@@ -1,0 +1,41 @@
+train_file:  ['/data1/amax/datasets/Sydney-Caption/Sydney-Caption_train.json']
+val_file: '/data1/amax/datasets/Sydney-Caption/Sydney-Caption_val.json'
+test_file: '/data1/amax/datasets/Sydney-Caption/Sydney-Caption_test.json'
+image_root: '/data1/amax/datasets/Sydney-Caption/imgs/'
+
+
+## Vision Encoder
+vision_config: '/data/amax/AIP/configs/config_swinT_224_22k.json'
+
+use_clip_vit: False
+#image_res: 384
+#patch_size: 16
+
+use_swin: True
+image_res: 224
+patch_size: 32
+
+
+## Text Encoder
+use_roberta: False
+text_config: '/data/amax/AIP/configs/config_bert.json'  # ['configs/config_bert.json', 'configs/config_roberta.json']
+text_encoder: '/data/amax/CMR_database/data/bert-base-uncased'  # ['data/bert-base-uncased', 'data/roberta-base']
+
+
+
+## Training
+batch_size_train: 128
+batch_size_test: 128
+batch_size_test_text: 128
+max_tokens: 40
+embed_dim: 512
+temp: 0.07
+k_test: 256
+layer: 1
+
+## Other Settings
+optimizer: {opt: adamW, lr: 3e-5, weight_decay: 0.01, lr_mult: 2}
+#optimizer: {opt: adamW, lr: 0.00019747067406585152, weight_decay: 0.01, lr_mult: 2}
+schedular: {sched: linear, lr: 3e-5, epochs: 20, num_warmup_steps: 0.1}
+#schedular: {sched: linear, lr: 5.1596264749473584e-05, epochs: 20, num_warmup_steps: 0.1}
+
